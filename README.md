@@ -29,6 +29,7 @@ skip-list/
 │   ├── run_benchmark.py           Correctness and timing comparison
 │   └── plot_times.py              SVG plot of the timing results
 ├── docs/benchmark.png             Latest benchmark plot
+├── LICENSE
 └── Makefile
 ```
 
@@ -129,3 +130,7 @@ Both drivers read:
 ```
 
 `+` inserts, `-` removes, and `?` searches. Each search prints `1` or `0`.
+
+## License
+
+This project is released under the [MIT License](LICENSE).
