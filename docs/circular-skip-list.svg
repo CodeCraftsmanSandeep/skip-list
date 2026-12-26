@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="640" viewBox="0 0 980 640">
+  <rect width="980" height="640" fill="#ffffff"/>
+  <text x="490" y="34" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#1f2933">Circular skip list: every level wraps around</text>
+  <text x="490" y="58" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#52606d">The largest key on a level points back to the smallest key. There is no NIL tail.</text>
+
+  <text x="28" y="128" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1f77b4">Level 2</text>
+  <text x="28" y="268" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1f77b4">Level 1</text>
+  <text x="28" y="408" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#1f77b4">Level 0</text>
+  <text x="28" y="426" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#7b8794">all keys</text>
+
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#334e68"/>
+    </marker>
+    <marker id="wrap" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#c2410c"/>
+    </marker>
+  </defs>
+
+  <!-- Level 2 -->
+  <rect x="458" y="100" width="64" height="40" rx="8" fill="#1f77b4"/>
+  <text x="490" y="126" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#ffffff">11</text>
+  <path d="M522 120 H548 V86 H490 V100" fill="none" stroke="#c2410c" stroke-width="2.4" marker-end="url(#wrap)"/>
+  <text x="558" y="108" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#c2410c">wraps to itself</text>
+
+  <!-- Level 1 wrap, routed above the row -->
+  <path d="M742 260 H778 V196 H202 V260 H250" fill="none" stroke="#c2410c" stroke-width="2.4" marker-end="url(#wrap)"/>
+  <text x="490" y="188" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#c2410c">12 wraps back to 10</text>
+
+  <rect x="250" y="240" width="64" height="40" rx="8" fill="#4c8fd6"/>
+  <text x="282" y="266" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#ffffff">10</text>
+  <rect x="458" y="240" width="64" height="40" rx="8" fill="#4c8fd6"/>
+  <text x="490" y="266" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#ffffff">11</text>
+  <rect x="666" y="240" width="64" height="40" rx="8" fill="#4c8fd6"/>
+  <text x="698" y="266" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#ffffff">12</text>
+  <line x1="314" y1="260" x2="450" y2="260" stroke="#334e68" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="522" y1="260" x2="658" y2="260" stroke="#334e68" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- towers -->
+  <line x1="282" y1="380" x2="282" y2="280" stroke="#9aa5b1" stroke-width="2"/>
+  <line x1="490" y1="380" x2="490" y2="280" stroke="#9aa5b1" stroke-width="2"/>
+  <line x1="490" y1="240" x2="490" y2="140" stroke="#9aa5b1" stroke-width="2"/>
+  <line x1="698" y1="380" x2="698" y2="280" stroke="#9aa5b1" stroke-width="2"/>
+
+  <!-- Level 0 -->
+  <rect x="140" y="380" width="64" height="40" rx="8" fill="#d9e8f7" stroke="#1f77b4"/>
+  <text x="172" y="406" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#1f2933">3</text>
+  <rect x="250" y="380" width="64" height="40" rx="8" fill="#d9e8f7" stroke="#1f77b4"/>
+  <text x="282" y="406" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#1f2933">10</text>
+  <rect x="458" y="380" width="64" height="40" rx="8" fill="#d9e8f7" stroke="#1f77b4"/>
+  <text x="490" y="406" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#1f2933">11</text>
+  <rect x="666" y="380" width="64" height="40" rx="8" fill="#d9e8f7" stroke="#1f77b4"/>
+  <text x="698" y="406" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#1f2933">12</text>
+  <line x1="204" y1="400" x2="242" y2="400" stroke="#334e68" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="314" y1="400" x2="450" y2="400" stroke="#334e68" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="522" y1="400" x2="658" y2="400" stroke="#334e68" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <path d="M730 400 H778 V456 H92 V400 H140" fill="none" stroke="#c2410c" stroke-width="2.4" marker-end="url(#wrap)"/>
+  <text x="435" y="476" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#c2410c">12 wraps back to 3, the minimum key</text>
+
+  <line x1="300" y1="508" x2="348" y2="508" stroke="#334e68" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="356" y="512" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#334e68">next key on this level</text>
+  <line x1="560" y1="508" x2="608" y2="508" stroke="#c2410c" stroke-width="2.4" marker-end="url(#wrap)"/>
+  <text x="616" y="512" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#c2410c">wrap from largest to smallest</text>
+
+  <rect x="70" y="536" width="840" height="84" rx="10" fill="#fff7ed" stroke="#fdba74"/>
+  <text x="490" y="564" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#9a3412">What is different from a textbook skip list</text>
+  <text x="490" y="588" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#7c2d12">A textbook skip list ends each level at NIL. This one keeps every level circular,</text>
+  <text x="490" y="606" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#7c2d12">so the same left/right walk works at both ends of the list.</text>
+</svg>

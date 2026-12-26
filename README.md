@@ -8,6 +8,14 @@ A C++ **circular skip list**: an ordered set with expected `O(log n)` insert, se
 
 It stores unique `long long` keys, the same role as `std::set`. Level 0 is a sorted circular list of every key. Higher levels are random express lanes, so search can skip large stretches of keys without tree rotations.
 
+## What makes this skip list different
+
+A textbook skip list ends every level at a NIL tail. This library keeps **every level circular**: the largest key on a level points back to the smallest key on that same level. There is no sentinel at the end, and the same left/right walk works at both ends of the list.
+
+![Circular skip list with wrap-around links on every level](docs/circular-skip-list.png)
+
+The figure uses the same keys as the demo. Orange arrows are the wrap links. On level 2 the only key, `11`, wraps to itself. On level 0, `12` wraps back to `3`, the minimum key.
+
 ## Results at a glance
 
 Measured on 10,000 random workloads against `std::set`. Each workload `k` runs `k` insert, search, and remove operations, for **50,005,000** operations in total.
@@ -72,13 +80,7 @@ g++ -std=c++17 -Iinclude your_file.cpp src/skip_list.cpp
 
 ## How the structure works
 
-```text
-Level 2: 11 ----------------------> 11
-Level 1: 10 -------> 11 -------> 12 -> 10
-Level 0: 3 -> 10 -> 11 -> 12 -------> 3
-```
-
-Search starts at the highest level and moves right while the next key is still too small, then drops down. Because each level is circular, the same walk works at both ends of the list. A newly inserted key is promoted one more level with probability `0.5`.
+The diagram at the top shows the circular layout. Search starts at the highest level and moves right while the next key is still too small, then drops down. Because each level wraps around, that walk does not stop at a NIL tail. A newly inserted key is promoted one more level with probability `0.5`.
 
 | Operation | Expected time |
 |:----------|:--------------|
@@ -131,6 +133,7 @@ skip-list/
 ├── examples/demo.cpp              Insert, search, remove, and print
 ├── tests/correctness.cpp          Checks against std::set
 ├── benchmarks/                    Workload generators, drivers, and plots
+├── docs/circular-skip-list.png    Circular layout and wrap links
 ├── docs/benchmark.png             Latest benchmark plot
 ├── LICENSE
 └── Makefile
