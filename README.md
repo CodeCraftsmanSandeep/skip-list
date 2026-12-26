@@ -98,7 +98,7 @@ search 28: 0
 
 ## Benchmark
 
-Each workload has `k` random operations for `k = 1 ... 1000`. Keys come from `1 ... 1000`. The skip list and `std::set` receive the same operations. Search answers are compared for correctness, and the operation loop is timed in microseconds.
+Each workload has `k` random operations for `k = 1 ... 10000`. Keys come from `1 ... 1000`. The skip list and `std::set` receive the same operations. Search answers are compared for correctness, and the operation loop is timed in microseconds.
 
 Closeness of two runtimes `t1` and `t2` is:
 
@@ -108,15 +108,15 @@ closeness = min(t1, t2) / max(t1, t2) * 100
 
 `100%` means the two times were identical.
 
-On a 1,000-workload run:
+On a 10,000-workload run:
 
 | Metric | Result |
 |:-------|:-------|
 | Search mismatches | 0 |
-| Average execution-time closeness | 94.52% |
-| Median execution-time closeness | 95.53% |
+| Average execution-time closeness | 95.41% |
+| Median execution-time closeness | 95.83% |
 
-These numbers depend on the machine and the compiler. Re-run `make bench` to measure them locally.
+These numbers depend on the machine and the compiler. Reproduce them with `python3 benchmarks/run_benchmark.py --tests 10000`.
 
 ## Workload format
 
