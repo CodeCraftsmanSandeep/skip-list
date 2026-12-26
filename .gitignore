@@ -1,0 +1,20 @@
+# Build artifacts
+build/
+*.o
+*.out
+a.out
+demo
+correctness
+
+# Benchmark output
+benchmarks/output/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
